@@ -244,4 +244,4 @@ Yomi executes forensic workflows magnitudes faster than human analysts. Each inc
 }
 ```
 
-Benchmark regression tracking (`scripts/check_benchmark_regression.py`) compares each run only against its own environment's prior baseline -- absolute latency numbers are machine-dependent, so cross-machine comparisons are intentionally not made. See [`docs/known_issues.md`](known_issues.md) for details on how this is enforced.
+Benchmark regression tracking (`scripts/check_benchmark_regression.py`) never compares absolute numbers across machines -- latency is machine-dependent, and on GitHub-hosted runners the same code measured anywhere from 4.5 ms to 24 ms per call between runs. In CI the script runs in A/B mode (`--against HEAD~1 --runs 5`): it measures the previous commit and the current code alternately, five times each, on the same runner, and fails only if the median of the current code is more than 50% slower, so runner speed cancels out. Without `--against` it compares against the committed baseline file instead, which is only meaningful on the machine where that baseline was recorded. See [`docs/known_issues.md`](known_issues.md) #38.
